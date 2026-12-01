@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090a12" />
+    <title>Luma Animation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Luma Animation home">
+        <span class="brand-mark"><span></span></span>
+        <span>Luma <b>Animation</b></span>
+      </a>
+      <div class="unlimited"><span></span> Unlimited generations</div>
+    </header>
+
+    <main class="workspace">
+      <section class="editor-panel">
+        <div class="panel-heading">
+          <p class="eyebrow">CREATE</p>
+          <h1>Imagine it. <span>Animate it.</span></h1>
+        </div>
+
+        <label class="prompt-label" for="prompt">Animation prompt</label>
+        <div class="prompt-box">
+          <textarea id="prompt" maxlength="320" placeholder="Describe your animation...">A dreamy purple planet floating through a star-filled cosmos</textarea>
+          <button id="surprise" class="surprise" type="button" title="Surprise me">✦</button>
+        </div>
+
+        <div class="options">
+          <div class="option">
+            <label for="style">Style</label>
+            <select id="style">
+              <option value="dreamy">Dreamy</option>
+              <option value="cyberpunk">Cyberpunk</option>
+              <option value="minimal">Minimal</option>
+              <option value="playful">Playful</option>
+            </select>
+          </div>
+          <div class="option">
+            <label for="duration">Duration</label>
+            <select id="duration">
+              <option value="6">6 seconds</option>
+              <option value="10">10 seconds</option>
+              <option value="15">15 seconds</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="generate" class="generate" type="button">
+          <span class="spark">✦</span>
+          <span>Generate animation</span>
+        </button>
+      </section>
+
+      <section class="preview-panel">
+        <div class="preview-toolbar">
+          <div class="status"><span id="statusDot"></span><b id="statusText">READY</b></div>
+          <button id="download" class="icon-button" type="button" title="Download animation" disabled>↓</button>
+        </div>
+
+        <div class="stage-wrap">
+          <canvas id="canvas" width="720" height="720" aria-label="Animation preview"></canvas>
+          <div id="idleState" class="idle-state">
+            <div class="orb"><span></span></div>
+            <p>Your animation will appear here</p>
+          </div>
+          <div id="generating" class="generating hidden">
+            <div class="loader"></div>
+            <p>Creating your scene...</p>
+          </div>
+        </div>
+
+        <div class="player">
+          <button id="play" class="play" type="button" aria-label="Play animation" disabled>▶</button>
+          <span id="time">0:00</span>
+          <div class="timeline"><div id="progress"></div></div>
+          <span id="total">0:06</span>
+        </div>
+      </section>
+    </main>
+
+    <footer><span>Powered by your imagination</span><span>Free forever · No sign-in · No limits</span></footer>
+    <script src="app.js"></script>
+  </body>
+</html>
